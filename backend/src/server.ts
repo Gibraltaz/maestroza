@@ -59,11 +59,17 @@ const startServer = (config: Config, _platform: MaestrozaPlatform, _verbose = fa
 
         const parameters: Record<string, any> = {};
 
-        Object.entries(request.query).forEach(
-          ([key, value]) => {
+        // récupérer les paramètres passés dans la partie query de l'URL
+        Object.entries(request.query).forEach( ([key, value]) => {
+          parameters[key] = value;
+        });
+
+        const requestBody = request.body;
+        if (requestBody !== undefined) {
+          Object.entries(requestBody).forEach( ([key, value]) => {
             parameters[key] = value;
-          }
-        );
+          });
+        }
 
         const acceptedLanguages: Array<GbzLanguageCode> = parser
             .parse( request.headers['accept-language'])

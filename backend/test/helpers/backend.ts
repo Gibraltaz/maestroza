@@ -174,7 +174,7 @@ const stopMaestrozaBackend = async (verbose = false) => {
 const backendJsonGet = async (
   url: string,
   options?:JsonRequestOptions,
-  parameters?:Record<string, string>
+  parameters?:Record<string, any>
 ) => {
   if (! isBackendRunning())
     throw new Error("Backend is not running");
@@ -184,7 +184,11 @@ const backendJsonGet = async (
   return await jsonGet(fullUrl, options, parameters);
 };
 
-const backendJsonPost = async (url:string , parameters: Record<string, string>, options:JsonRequestOptions={}) => {
+const backendJsonPost = async (
+  url:string,
+  options:JsonRequestOptions={},
+  parameters: Record<string, any>
+) => {
   if (! isBackendRunning())
     throw new Error("Backend is not running");
   if (baseUrl === null)
