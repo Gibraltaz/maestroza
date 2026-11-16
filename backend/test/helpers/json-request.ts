@@ -57,6 +57,7 @@ const jsonFull = async (url: string, httpMethod:string, options?:JsonRequestOpti
       url += `?${queryString}`;
     }
   }
+
   const response = await fetch(url, fetchParam);
   if (! response.ok)
     throw new Error(`Erreur requête «${url}» : Status=${response.status} (${response.statusText})`);
@@ -72,11 +73,11 @@ const jsonFull = async (url: string, httpMethod:string, options?:JsonRequestOpti
 }
 
 const jsonGet = async (url:string , options?:JsonRequestOptions, parameters?:Record<string, string>) => {
-    return await jsonFull(url, 'GET', options, parameters);
+  return await jsonFull(url, 'GET', options, parameters);
 }
 
-const jsonPost = async (url:string , parameters: Record<string, string>, options:JsonRequestOptions={}) => {
-    return await jsonFull(url, 'POST', options, parameters);
+const jsonPost = async (url:string, parameters: Record<string, string>, options:JsonRequestOptions={}) => {
+  return await jsonFull(url, 'POST', options, parameters);
 }
 
 export { jsonGet, jsonPost };

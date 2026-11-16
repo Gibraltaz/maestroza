@@ -186,15 +186,15 @@ const backendJsonGet = async (
 
 const backendJsonPost = async (
   url:string,
+  parameters: Record<string, any>,
   options:JsonRequestOptions={},
-  parameters: Record<string, any>
 ) => {
   if (! isBackendRunning())
     throw new Error("Backend is not running");
   if (baseUrl === null)
     throw new Error("Backend base URL not set");
   const fullUrl = `${baseUrl}/${url}`;
-  return await jsonPost(fullUrl, options, parameters);
+  return await jsonPost(fullUrl, parameters, options);
 }
 
 export {

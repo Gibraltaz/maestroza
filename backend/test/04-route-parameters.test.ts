@@ -38,7 +38,7 @@ describe("Route parameters", () => {
   it("should be transfert via json body (POST request)", async () => {
     const res = await backendJsonPost(
       'api/v1/util/echo',
-      { lang: 'fr'}, {
+      {
         message1:"test message 1",
         message2:"test message 2"
       }
@@ -52,6 +52,5 @@ describe("Route parameters", () => {
       message2:"test message 2"
     });
   });
-
 
 });
