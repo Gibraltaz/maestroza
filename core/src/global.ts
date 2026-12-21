@@ -3,6 +3,8 @@ import { ElementName, ElementPath, rootName, rootTypeContainerPath, } from '@mae
 const dataTypeName = 'data' as ElementName;
 const dataTypePath = [...rootTypeContainerPath, dataTypeName ];
 
+
+
 // name of element «#/types/pins»
 const pinTypeContainerName = 'pins' as ElementName;
 const pinTypeContainerPath = [...rootTypeContainerPath, pinTypeContainerName];
@@ -18,6 +20,23 @@ const outputPinTypePath = [...rootTypeContainerPath, pinTypeContainerName, outpu
 // name of element «#/types/component
 const componentTypeName = 'component' as ElementName;
 const componentTypePath = [...rootTypeContainerPath, componentTypeName];
+
+// name of element «#/types/component/interactions»
+const interactionTypeContainerName = 'interactions' as ElementName;
+const interactionTypeContainerPath = [...componentTypePath, interactionTypeContainerName ];
+
+// name of element «#/types/component/interactions/fields»
+const fieldTypeContainerName = 'fields' as ElementName;
+const fieldTypeContainerPath = [...interactionTypeContainerPath, fieldTypeContainerName ];
+
+// name of element «#/types/component/interactions/fields/text-field»
+const textFieldTypeName = 'text-field' as ElementName;
+const textFieldTypePath = [...fieldTypeContainerPath , textFieldTypeName ];
+
+// name of element «#/types/component/interactions/fields/dassword-field»
+const passwordFieldTypeName = 'password-field' as ElementName;
+const passwordFieldTypePath = [...fieldTypeContainerPath , passwordFieldTypeName ];
+
 
 // name of element «#/types/links»
 const linkTypeContainerName = 'links' as ElementName;
@@ -56,5 +75,9 @@ export {
   systemContainerName, systemContainerPath,
   messageQueueTypeName, messageQueueTypePath,
   messageQueueName, messageQueuePath,
-  messageTypeName, messageTypePath
+  messageTypeName, messageTypePath,
+  interactionTypeContainerName, interactionTypeContainerPath,
+  fieldTypeContainerName, fieldTypeContainerPath,
+  textFieldTypeName, textFieldTypePath,
+  passwordFieldTypeName, passwordFieldTypePath
 }

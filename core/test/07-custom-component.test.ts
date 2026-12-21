@@ -68,7 +68,7 @@ describe("Custom component without pin", () => {
     assert(element !== null);
     expect(element).to.be.instanceof(Object);
     expect(element).to.have.property('childNames');
-    expect(element.childNames).to.deep.equal(['composite', 'constant', 'variable', 'custom-component-A']);
+    expect(element.childNames).to.deep.equal(['composite', 'constant', 'variable', 'interactions', 'custom-component-A']);
   });
 
   it("should find /types/component/custom-component-A", async () => {
@@ -236,7 +236,8 @@ describe("Custom component with pins", () => {
     const element = await engine.getElement(['#', 'types', 'component'] as ElementPath);
     expect(element).to.be.instanceof(Object);
     expect(element).to.have.property('childNames');
-    expect(element.childNames).to.deep.equal(['composite', 'constant', 'variable', 'custom-component-B']);
+    assert(element !== null);
+    expect(element.childNames).to.deep.equal(['composite', 'constant', 'variable', 'interactions', 'custom-component-B']);
   });
 
   it("should find /types/component/custom-component-B", async () => {
@@ -245,6 +246,7 @@ describe("Custom component with pins", () => {
     expect(element).to.have.property('revision', 1);
     expect(element).to.have.property('elementName', 'custom-component-B');
     expect(element).to.have.property('parentPath');
+    assert(element !== null);
     expect(element.parentPath).to.deep.equal(['#', 'types', 'component']);
     expect(element).to.have.property('elementType');
     expect(element.elementType).to.deep.equal(['#', 'types', 'type']);
@@ -287,6 +289,7 @@ describe("Custom component with pins", () => {
     expect(component).to.have.property('elementName', 'component-B-1');
     expect(component).to.have.property('revision', 3);
     expect(component).to.have.property('childNames');
+    assert(component !== null);
     expect(component.childNames).to.deep.equal([ 'in:value', 'out:value' ]);
   });
 
@@ -301,6 +304,7 @@ describe("Custom component with pins", () => {
     expect(pin).to.have.property('elementName', 'in:value');
 
     expect(pin).to.have.property('parentPath')
+    assert(pin !== null);
     expect(pin.parentPath).to.deep.equal([ '#', 'runtime', 'component-B-1']);
     expect(pin).to.have.property('elementType')
     expect(pin.elementType).to.deep.equal([ '#', 'types', 'pins', 'input-pin' ]);
@@ -326,6 +330,7 @@ describe("Custom component with pins", () => {
     expect(pin).to.have.property('elementName', 'out:value');
 
     expect(pin).to.have.property('parentPath')
+    assert(pin !== null);
     expect(pin.parentPath).to.deep.equal([ '#', 'runtime', 'component-B-1']);
     expect(pin).to.have.property('elementType')
     expect(pin.elementType).to.deep.equal([ '#', 'types', 'pins', 'output-pin' ]);

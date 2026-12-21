@@ -53,7 +53,8 @@ describe("Maestroza core", () => {
     expect(element.childNames).to.deep.equal([
       'type', 'element', 'container', 
       'data', 'pins', 'links', 
-      'component', 'message-queue', 'message'
+      'component',
+      'message-queue', 'message'
     ]);
   });
 
@@ -269,7 +270,7 @@ describe("Maestroza core", () => {
     expect(element).not.to.equal(null);
     assert(element !== null);
     expect(element).to.be.instanceof(Object);
-    expect(element).to.have.property('revision', 4);
+    expect(element).to.have.property('revision', 5);
     expect(element).to.have.property('elementName', 'component');
     expect(element).to.have.property('parentPath');
     expect(element.parentPath).to.deep.equal(['#', 'types']);
@@ -278,7 +279,9 @@ describe("Maestroza core", () => {
     expect(element).to.have.property('isContainer', true);
     expect(element).to.have.property('isVolatile', true);
     expect(element).to.have.property('childNames');
-    expect(element.childNames).to.deep.equal(['composite', 'constant', 'variable']);
+    expect(element.childNames).to.deep.equal([
+      'composite', 'constant', 'variable', 'interactions'
+    ]);
   });
 
   it("should find /types/component/composite", async () => {
@@ -361,6 +364,77 @@ describe("Maestroza core", () => {
     expect(element).to.have.property('isVolatile', true);
     expect(element.childNames).to.deep.equal(null);
   });
+
+  it("should find /types/component/interactions", async () => {
+    const element = await engine.getElement(['#', 'types', 'component', 'interactions'] as ElementPath);
+    expect(element).not.to.equal(null);
+    assert(element !== null);
+    expect(element).to.be.instanceof(Object);
+    expect(element).to.have.property('revision', 2);
+    expect(element).to.have.property('elementName', 'interactions');
+    expect(element).to.have.property('parentPath');
+    expect(element.parentPath).to.deep.equal(['#', 'types', 'component']);
+    expect(element).to.have.property('elementType');
+    expect(element.elementType).to.deep.equal(['#', 'types', 'type']);
+    expect(element).to.have.property('isContainer', true);
+    expect(element).to.have.property('isVolatile', true);
+    expect(element).to.have.property('childNames');
+    expect(element.childNames).to.deep.equal(['fields']);
+    //expect(element.childNames).to.deep.equal(['text-field', 'password-field']);
+  });
+
+  it("should find /types/component/interactions/fields", async () => {
+    const element = await engine.getElement(['#', 'types', 'component', 'interactions', 'fields'] as ElementPath);
+    expect(element).not.to.equal(null);
+    assert(element !== null);
+    expect(element).to.be.instanceof(Object);
+    expect(element).to.have.property('revision', 3);
+    expect(element).to.have.property('elementName', 'fields');
+    expect(element).to.have.property('parentPath');
+    expect(element.parentPath).to.deep.equal(['#', 'types', 'component', 'interactions']);
+    expect(element).to.have.property('elementType');
+    expect(element.elementType).to.deep.equal(['#', 'types', 'type']);
+    expect(element).to.have.property('isContainer', true);
+    expect(element).to.have.property('isVolatile', true);
+    expect(element).to.have.property('childNames');
+    expect(element.childNames).to.deep.equal(['text-field', 'password-field']);
+  });
+
+  it("should find /types/component/interactions/fields/text-field", async () => {
+    const element = await engine.getElement(['#', 'types', 'component', 'interactions', 'fields', 'text-field'] as ElementPath);
+    expect(element).not.to.equal(null);
+    assert(element !== null);
+    expect(element).to.be.instanceof(Object);
+    expect(element).to.have.property('revision', 1);
+    expect(element).to.have.property('elementName', 'text-field');
+    expect(element).to.have.property('parentPath');
+    expect(element.parentPath).to.deep.equal(['#', 'types', 'component', 'interactions', 'fields']);
+    expect(element).to.have.property('elementType');
+    expect(element.elementType).to.deep.equal(['#', 'types', 'type']);
+    expect(element).to.have.property('isContainer', false);
+    expect(element).to.have.property('isVolatile', true);
+    expect(element).to.have.property('childNames');
+    expect(element.childNames).to.deep.equal(null);
+  });
+
+
+  it("should find /types/component/interactions/fields/password-field", async () => {
+    const element = await engine.getElement(['#', 'types', 'component', 'interactions', 'fields', 'password-field'] as ElementPath);
+    expect(element).not.to.equal(null);
+    assert(element !== null);
+    expect(element).to.be.instanceof(Object);
+    expect(element).to.have.property('revision', 1);
+    expect(element).to.have.property('elementName', 'password-field');
+    expect(element).to.have.property('parentPath');
+    expect(element.parentPath).to.deep.equal(['#', 'types', 'component', 'interactions', 'fields']);
+    expect(element).to.have.property('elementType');
+    expect(element.elementType).to.deep.equal(['#', 'types', 'type']);
+    expect(element).to.have.property('isContainer', false);
+    expect(element).to.have.property('isVolatile', true);
+    expect(element).to.have.property('childNames');
+    expect(element.childNames).to.deep.equal(null);
+  });
+
 
   it("should find /types/runtime", async () => {
     const element = await engine.getElement(['#', 'runtime'] as ElementPath);

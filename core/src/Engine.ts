@@ -18,8 +18,15 @@ import { buildComponentCapabilities } from './componentCapabilities.js';
 import {
   dataTypeName, pinTypeContainerName, linkTypeContainerName, systemContainerName,
   systemContainerPath, runtimeContainerName, messageQueueName, messageQueuePath,
-  componentTypePath, outputPinTypePath,
+  componentTypePath, outputPinTypePath
 } from './global.js';
+
+import {
+  interactionTypeContainerDeclaration,
+  fieldTypeContainerDeclaration,
+  textFieldTypeDeclaration,
+  passwordFieldTypeDeclaration
+} from './typeHandlers/formTypeHandlers.js';
 
 import { integerTypeDeclaration } from './typeHandlers/integerTypeHandler.js';
 import { stringTypeDeclaration } from './typeHandlers/stringTypeHandler.js';
@@ -114,6 +121,7 @@ class MtzEngine {
       }
     );
 
+
     // mise en place de «#/types/data/integer»
     await this._kernel.declareType(integerTypeDeclaration);
 
@@ -122,6 +130,7 @@ class MtzEngine {
 
     // mise en place de «#/types/data/boolean»
     await this._kernel.declareType(booleanTypeDeclaration);
+
 
     // mise en place de «#/types/pins/input-pin»
     await this._kernel.declareType(inputPinTypeDeclaration);
@@ -140,6 +149,19 @@ class MtzEngine {
 
     // mise en place de «#/types/component/variable»
     await this._kernel.declareType(variableComponentTypeDeclaration);
+
+    // mise en place de «#/types/component/interactions»
+    await this._kernel.declareType(interactionTypeContainerDeclaration);
+
+    // mise en place de «#/types/component/interactions/fields»
+    await this._kernel.declareType(fieldTypeContainerDeclaration);
+
+    // mise en place de «#/types/component/interactions/fields/text-field»
+    await this._kernel.declareType(textFieldTypeDeclaration);
+
+    // mise en place de «#/types/component/interactions/fields/password-field»
+    await this._kernel.declareType(passwordFieldTypeDeclaration);
+
 
     // mise en place de «#/types/links/connection»
     await this._kernel.declareType(connectionTypeDeclaration);
