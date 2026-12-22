@@ -23,10 +23,11 @@ import {
 
 import {
   interactionTypeContainerDeclaration,
+  formTypeDeclaration,
   fieldTypeContainerDeclaration,
   textFieldTypeDeclaration,
   passwordFieldTypeDeclaration
-} from './typeHandlers/formTypeHandlers.js';
+} from './typeHandlers/interactionTypeHandlers.js';
 
 import { integerTypeDeclaration } from './typeHandlers/integerTypeHandler.js';
 import { stringTypeDeclaration } from './typeHandlers/stringTypeHandler.js';
@@ -152,6 +153,9 @@ class MtzEngine {
 
     // mise en place de «#/types/component/interactions»
     await this._kernel.declareType(interactionTypeContainerDeclaration);
+
+    // mise en place de «#/types/component/interactions/form»
+    await this._kernel.declareType(formTypeDeclaration);
 
     // mise en place de «#/types/component/interactions/fields»
     await this._kernel.declareType(fieldTypeContainerDeclaration);

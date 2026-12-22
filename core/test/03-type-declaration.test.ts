@@ -370,7 +370,7 @@ describe("Maestroza core", () => {
     expect(element).not.to.equal(null);
     assert(element !== null);
     expect(element).to.be.instanceof(Object);
-    expect(element).to.have.property('revision', 2);
+    expect(element).to.have.property('revision', 3);
     expect(element).to.have.property('elementName', 'interactions');
     expect(element).to.have.property('parentPath');
     expect(element.parentPath).to.deep.equal(['#', 'types', 'component']);
@@ -379,7 +379,7 @@ describe("Maestroza core", () => {
     expect(element).to.have.property('isContainer', true);
     expect(element).to.have.property('isVolatile', true);
     expect(element).to.have.property('childNames');
-    expect(element.childNames).to.deep.equal(['fields']);
+    expect(element.childNames).to.deep.equal(['form', 'fields']);
     //expect(element.childNames).to.deep.equal(['text-field', 'password-field']);
   });
 

@@ -25,6 +25,10 @@ const componentTypePath = [...rootTypeContainerPath, componentTypeName];
 const interactionTypeContainerName = 'interactions' as ElementName;
 const interactionTypeContainerPath = [...componentTypePath, interactionTypeContainerName ];
 
+// name of element «#/types/component/interactions/form»
+const formTypeName = 'form' as ElementName;
+const formTypePath = [...interactionTypeContainerPath, formTypeName ];
+
 // name of element «#/types/component/interactions/fields»
 const fieldTypeContainerName = 'fields' as ElementName;
 const fieldTypeContainerPath = [...interactionTypeContainerPath, fieldTypeContainerName ];
@@ -77,6 +81,7 @@ export {
   messageQueueName, messageQueuePath,
   messageTypeName, messageTypePath,
   interactionTypeContainerName, interactionTypeContainerPath,
+  formTypeName, formTypePath,
   fieldTypeContainerName, fieldTypeContainerPath,
   textFieldTypeName, textFieldTypePath,
   passwordFieldTypeName, passwordFieldTypePath
