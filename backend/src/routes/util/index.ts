@@ -47,6 +47,12 @@ const routeGroup: MtzApiRouteGroup = {
       method: 'POST',
       handler: echoRouteHandler
     },
+    {
+      path: 'echo/:param1/:param2',
+      method: 'POST',
+      handler: echoRouteHandler
+    },
+
   ] 
 };
 
